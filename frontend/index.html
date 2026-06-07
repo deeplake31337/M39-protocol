@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lending Pool Command Center</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="page-glow page-glow-a"></div>
+      <div class="page-glow page-glow-b"></div>
+
+      <header class="topbar">
+        <div class="brand-lockup">
+          <p class="eyebrow">Foundry lending protocol</p>
+          <h1>Lending Pool Command Center</h1>
+          <p class="lede">A production dashboard for pools, liquidations, and token actions.</p>
+        </div>
+
+        <div class="wallet-panel">
+          <div class="wallet-copy">
+            <span id="networkLabel">No wallet connected</span>
+            <strong id="accountLabel">Connect wallet</strong>
+          </div>
+          <select id="chainSelect" aria-label="Select network"></select>
+          <button id="switchChainBtn" class="ghost">Switch chain</button>
+          <button id="connectBtn" class="primary">Connect</button>
+        </div>
+      </header>
+
+      <section class="control-strip">
+        <div class="control-chip">
+          <span class="control-label">Factory</span>
+          <strong id="factoryAddressLabel">Connect wallet to resolve factory</strong>
+        </div>
+        <div class="control-actions">
+          <button id="loadPoolsBtn">Load available pools</button>
+          <button id="refreshBtn" class="ghost">Refresh</button>
+        </div>
+      </section>
+
+      <main class="dashboard-grid">
+        <aside class="rail pool-rail">
+          <div class="rail-header">
+            <div>
+              <p class="eyebrow">Pool list</p>
+              <h2>Available pools</h2>
+            </div>
+            <span class="count-pill" id="poolCount">0</span>
+          </div>
+          <div id="poolList" class="pool-items empty">Connect wallet to load available pools from the configured factory.</div>
+        </aside>
+
+        <section class="workspace">
+          <div id="emptyState" class="empty-state">
+            <div class="empty-state-copy">
+              <p class="eyebrow">Overview</p>
+              <h2>Select a pool</h2>
+              <p>Choose an available pool to inspect live balances, supply caps, liquidation users, and token actions.</p>
+            </div>
+          </div>
+
+          <div id="poolWorkspace" class="hidden workspace-stack">
+            <section class="hero-panel">
+              <div class="hero-copy">
+                <p class="eyebrow">Selected pool</p>
+                <h2 id="poolTitle">Pool</h2>
+                <p id="poolSubtitle" class="muted">-</p>
+              </div>
+
+              <div class="summary-grid">
+                <div class="metric-card">
+                  <span>Collateral factor</span>
+                  <strong id="collateralFactor">-</strong>
+                </div>
+                <div class="metric-card">
+                  <span>Borrow fee</span>
+                  <strong id="borrowFee">-</strong>
+                </div>
+                <div class="metric-card">
+                  <span>Close factor</span>
+                  <strong id="closeFactor">-</strong>
+                </div>
+                <div class="metric-card">
+                  <span>Minimum borrow</span>
+                  <strong id="minimumBorrow">-</strong>
+                </div>
+                <div class="metric-card">
+                  <span>Max supply</span>
+                  <strong id="maxSupply">-</strong>
+                </div>
+                <div class="metric-card">
+                  <span>Borrowed amount</span>
+                  <strong id="borrowedAmount">-</strong>
+                </div>
+                <div class="metric-card">
+                  <span>Borrow remaining</span>
+                  <strong id="borrowRemaining">-</strong>
+                </div>
+                <div class="metric-card accent">
+                  <span>Liquidation fee</span>
+                  <strong id="liquidationProtocolFee">-</strong>
+                </div>
+              </div>
+            </section>
+
+            <section class="status-grid">
+              <div class="status-card">
+                <span>Collateral balance</span>
+                <strong id="userCollateral">-</strong>
+              </div>
+              <div class="status-card">
+                <span>Borrow debt</span>
+                <strong id="userDebt">-</strong>
+              </div>
+              <div class="status-card">
+                <span>Borrow token wallet</span>
+                <strong id="borrowWalletBalance">-</strong>
+              </div>
+              <div class="status-card">
+                <span>Collateral token wallet</span>
+                <strong id="collateralWalletBalance">-</strong>
+              </div>
+            </section>
+
+            <section class="action-dock">
+              <div class="rail-header">
+                <div>
+                  <p class="eyebrow">Token actions</p>
+                  <h2>Deposit, supply, borrow, withdraw</h2>
+                </div>
+              </div>
+
+              <div class="actions-grid">
+                <form class="action-card" data-action="depositCollateral">
+                  <div class="action-head">
+                    <h3>Deposit collateral</h3>
+                    <span>Lock collateral into the pool</span>
+                  </div>
+                  <label>Amount</label>
+                  <input name="amount" inputmode="decimal" placeholder="0.0" />
+                  <button type="submit">Approve & deposit</button>
+                </form>
+
+                <form class="action-card" data-action="depositSupply">
+                  <div class="action-head">
+                    <h3>Lend supply</h3>
+                    <span>Provide borrow token liquidity</span>
+                  </div>
+                  <label>Amount</label>
+                  <input name="amount" inputmode="decimal" placeholder="0.0" />
+                  <button type="submit">Approve & lend</button>
+                </form>
+
+                <form class="action-card" data-action="borrow">
+                  <div class="action-head">
+                    <h3>Borrow</h3>
+                    <span>Draw against your collateral</span>
+                  </div>
+                  <label>Amount</label>
+                  <input name="amount" inputmode="decimal" placeholder="0.0" />
+                  <button type="submit">Borrow</button>
+                </form>
+
+                <form class="action-card" data-action="repay">
+                  <div class="action-head">
+                    <h3>Repay</h3>
+                    <span>Reduce your borrow debt</span>
+                  </div>
+                  <label>Amount</label>
+                  <input name="amount" inputmode="decimal" placeholder="0.0" />
+                  <button type="submit">Approve & repay</button>
+                </form>
+
+                <form class="action-card" data-action="withdrawCollateral">
+                  <div class="action-head">
+                    <h3>Withdraw collateral</h3>
+                    <span>Pull unlocked collateral out</span>
+                  </div>
+                  <label>Amount</label>
+                  <input name="amount" inputmode="decimal" placeholder="0.0" />
+                  <button type="submit">Withdraw</button>
+                </form>
+
+                <form class="action-card" data-action="withdrawSupply">
+                  <div class="action-head">
+                    <h3>Withdraw supply</h3>
+                    <span>Redeem supplied borrow token</span>
+                  </div>
+                  <label>Amount</label>
+                  <input name="amount" inputmode="decimal" placeholder="0.0" />
+                  <button type="submit">Withdraw</button>
+                </form>
+              </div>
+            </section>
+
+            <section class="liquidation-panel">
+              <div class="rail-header">
+                <div>
+                  <p class="eyebrow">Dutch auction</p>
+                  <h2>Liquidation users</h2>
+                </div>
+                <button id="refreshAuctionsBtn" class="ghost">Reload auctions</button>
+              </div>
+              <div id="auctionList" class="auction-list empty">No active liquidation auctions in this pool.</div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
